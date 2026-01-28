@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Store 365 – Fashion for Everyone</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#f7f7f5;
+  --secondary:#e0f2f1;
+  --accent:#43a047;
+  --accent-light:#66bb6a;
+  --text-light:#fff;
+  --text-dark:#1a1a1a;
+  --glass-bg:rgba(255,255,255,0.1);
+  --glass-border:rgba(255,255,255,0.2);
+}
+
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Poppins',sans-serif;background:var(--secondary);color:var(--text-dark);overflow-x:hidden;}
+.font-display{font-family:'Playfair Display',serif;}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;transition:0.3s;background:rgba(247,247,245,0.8);backdrop-filter:blur(10px);}
+nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,0.1);}
+nav a{color:var(--text-dark);text-decoration:none;margin-right:1rem;font-weight:500;}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:linear-gradient(-45deg,#e0f2f1,#f7f7f5,#c8e6c9,#e0f2f1);background-size:400% 400%;animation:gradientShift 15s ease infinite;}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero .blob{position:absolute;width:500px;height:500px;background:linear-gradient(135deg,var(--accent),var(--accent-light));border-radius:60% 40% 30% 70%/60% 30% 70% 40%;animation:morph 8s ease-in-out infinite;opacity:0.15;filter:blur(80px);}
+@keyframes morph{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}}
+.hero h1{font-size:3rem;font-family:'Playfair Display';font-weight:700;margin-bottom:1rem;line-height:1.1;}
+.hero p{color:var(--text-dark);font-size:1.25rem;margin-bottom:2rem;}
+.btn-primary,.btn-secondary{padding:1rem 2rem;border-radius:9999px;font-weight:600;cursor:pointer;transition:0.3s;display:inline-block;text-decoration:none;position:relative;overflow:hidden;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-light));color:#fff;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(67,160,71,0.4);}
+.btn-secondary{border:2px solid var(--accent);color:var(--accent);}
+.btn-secondary:hover{background:var(--accent);color:#fff;}
+
+/* ABOUT SECTION */
+section{padding:6rem 2rem;position:relative;}
+.glass-card{background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:20px;padding:2rem;}
+.counter-value{font-size:3rem;font-weight:700;}
+#about .grid{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;}
+#about .glass-card{flex:1 1 250px;max-width:300px;text-align:center;}
+#about .reveal{opacity:0;transform:translateY(50px);transition:all 0.8s ease;}
+#about .reveal.active{opacity:1;transform:translateY(0);}
+
+/* COLLECTIONS */
+.products-grid {display:flex;flex-wrap:wrap;justify-content:center;gap:20px;}
+.product-card {width:300px;position:relative;overflow:hidden;border-radius:20px;transition:transform 0.3s ease,box-shadow 0.3s ease;text-decoration:none;color:inherit;}
+.product-card:hover {transform:translateY(-15px) scale(1.02);box-shadow:0 25px 50px rgba(74,124,89,0.3);}
+.product-card img {width:100%;height:200px;object-fit:cover;border-radius:12px;}
+
+/* SLIDER */
+.slider{position:relative;overflow:hidden;margin-top:3rem;}
+.slides{display:flex;transition:transform 0.5s ease;}
+.slide{min-width:100%;box-sizing:border-box;padding:2rem;text-align:center;}
+.slide p{font-style:italic;margin-bottom:1rem;}
+.slide h4{font-weight:600;color:var(--accent);}
+
+/* ACCORDION */
+.accordion-item{margin-bottom:1rem;}
+.accordion-header{width:100%;text-align:left;font-weight:600;display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:1rem;}
+.accordion-content{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+.accordion-item.active .accordion-content{max-height:500px;}
+.accordion-item.active .accordion-header span{transform:rotate(180deg);transition:0.3s;}
+
+/* FOOTER */
+footer{padding:3rem 2rem;text-align:center;font-size:0.9rem;color:var(--text-dark);}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" data-aos="fade-down">
+  <a href="index.html" class="flex items-center gap-2"><div style="width:40px;height:40px;background:var(--accent);border-radius:10px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;">S</div> Store 365</a>
+  <div class="desktop-menu" style="display:flex;gap:1rem;">
+    <a href="index.html#home">Home</a>
+    <a href="#about">Chi Siamo</a>
+    <a href="#collections">Collezioni</a>
+    <a href="#reviews">Recensioni</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contatti</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="blob" style="top:-100px;right:-100px;"></div>
+  <div class="blob" style="bottom:-150px;left:-150px;"></div>
+  <div style="position:relative;z-index:10;">
+    <h1 data-aos="fade-up">Store 365 – Moda per Tutti</h1>
+    <p data-aos="fade-up" data-aos-delay="150">Vestiti Trend per uomini, donne, e bambini</p>
+    <a href="#collections" class="btn-primary" data-aos="fade-up" data-aos-delay="300">Esplora le Collezioni</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="font-display reveal">Parlando di Store 365</h2>
+  <p class="reveal" style="text-align:center;color:#4a7c59;margin-bottom:3rem;">
+    La tua destinazione di moda principale a Mentana, Roma. Ti offriamo le ultime tendenze in abbigliamento per tutta la famiglia, unendo qualità, stile e convenienza.
+  </p>
+  <div class="grid reveal">
+    <div class="glass-card text-center">
+      <div class="counter-value" data-target="15">0</div>
+      <p>Anni di Esperienza</p>
+    </div>
+    <div class="glass-card text-center">
+      <div class="counter-value" data-target="10000">0</div>
+      <p>Clienti Soddisfatti</p>
+    </div>
+    <div class="glass-card text-center">
+      <div class="counter-value" data-target="5000">0</div>
+      <p>Prodotti Acquistabili</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section id="collections">
+  <h2 class="font-display reveal" style="text-align:center;">Le Nostre Collezioni</h2>
+  <div class="products-grid reveal">
+    <a href="portfolio/donna.html" class="product-card glass-card">
+      <img src="assets/img/portfolio/donna/donna.jpg" alt="Moda Donna">
+      <h3>Moda Donna</h3>
+      <p>Stile elegante per ogni occasione</p>
+    </a>
+    <a href="portfolio/uomo.html" class="product-card glass-card">
+      <img src="assets/img/portfolio/uomo/uomo.jpg" alt="Moda Uomo">
+      <h3>Moda Uomo</h3>
+      <p>Stile classico e moderno</p>
+    </a>
+    <a href="portfolio/bambino.html" class="product-card glass-card">
+      <img src="assets/img/portfolio/bambino/bambino.jpg" alt="Moda Bambini">
+      <h3>Moda Bambini</h3>
+      <p>Abbigliamento divertente e confortevole</p>
+    </a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <h2 class="font-display" style="text-align:center;" data-aos="fade-up">Recensioni dei Nostri Clienti</h2>
+  <div class="slider">
+    <div class="slides">
+      <div class="slide" data-aos="fade-up" data-aos-delay="100">
+        <p>"Vestiti di alta qualità e stile trendy per tutta la famiglia."</p>
+        <h4>– Maria R.</h4>
+      </div>
+      <div class="slide" data-aos="fade-up" data-aos-delay="200">
+        <p>"Ottima qualità e stile trendy per tutta la famiglia."</p>
+        <h4>– Luca T.</h4>
+      </div>
+      <div class="slide" data-aos="fade-up" data-aos-delay="300">
+        <p>"Store 365 è il mio punto di riferimento per la moda a Mentana."</p>
+        <h4>– Sofia M.</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2 class="font-display" style="text-align:center;" data-aos="fade-up">DOMANDE FREQUENTI</h2>
+  <div class="accordion-item glass-card" data-aos="fade-up" data-aos-delay="100">
+    <div class="accordion-header">Quali sono le ore di apertura? <span>▼</span></div>
+    <div class="accordion-content"><p>Lunedì a Sabato 9:30 AM–8:00 PM, Domenica 10:00 AM–1:00 PM & 4:00 PM–8:00 PM</p></div>
+  </div>
+  <div class="accordion-item glass-card" data-aos="fade-up" data-aos-delay="200">
+    <div class="accordion-header">Offrite acquisto online? <span>▼</span></div>
+    <div class="accordion-content"><p>Al momento, siamo un negozio fisico.</p></div>
+  </div>
+</section>
+
+<!-- CONTATTI -->
+<section id="contact">
+  <h2 data-aos="fade-up">Contattaci</h2>
+  <div class="contact-info" data-aos="fade-up" data-aos-delay="100">
+    <p><strong>Indirizzo:</strong> Via Giovanni Giolitti, 00013 Mentana RM, Italia</p>
+    <p><strong>Telefono:</strong> <a href="tel:+390697243630">+39 06 9724 3630</a></p>
+    <p><strong>Email:</strong> info@store365.it</p>
+    <p><strong>Orari:</strong> Lun–Sab 08:30–20:00</p>
+  </div>
+  <div class="map-box" data-aos="fade-up" data-aos-delay="200">
+    <iframe
+      src="https://maps.google.com/maps?q=42.0355161,12.6441194&z=15&output=embed"
+      width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    <p class="map-note">Clicca sulla mappa per ottenere indicazioni stradali</p>
+  </div>
+</section>
+
+<footer data-aos="fade-up">&copy; 2026 Store 365. All rights reserved.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({duration:800,easing:'ease-in-out',once:true,mirror:true});
+
+  // NAVBAR SCROLL
+  const navbar=document.getElementById('navbar');
+  window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>50);});
+
+  // COUNTERS
+  const counters=document.querySelectorAll('.counter-value');
+  counters.forEach(counter=>{
+    const updateCount=()=>{
+      const target=+counter.dataset.target;
+      const count=+counter.innerText;
+      const increment=target/200;
+      if(count<target){counter.innerText=Math.ceil(count+increment);setTimeout(updateCount,10);}
+      else counter.innerText=target;
+    }
+    updateCount();
+  });
+
+  // ACCORDION
+  const items=document.querySelectorAll('.accordion-item');
+  items.forEach(item=>{
+    item.querySelector('.accordion-header').addEventListener('click',()=>{item.classList.toggle('active');});
+  });
+
+  // SLIDER
+  const slides=document.querySelector('.slides');
+  const slideCount=document.querySelectorAll('.slide').length;
+  let index=0;
+  setInterval(()=>{index=(index+1)%slideCount;slides.style.transform=`translateX(-${index*100}%)`;},4000);
+
+  // REVEAL ABOUT
+  const revealElements=document.querySelectorAll('#about .reveal');
+  const revealOnScroll=()=>{revealElements.forEach(el=>{const rect=el.getBoundingClientRect();if(rect.top<window.innerHeight-100){el.classList.add('active');}});}
+  window.addEventListener('scroll',revealOnScroll);
+  window.addEventListener('load',revealOnScroll);
+</script>
+</body>
+</html>

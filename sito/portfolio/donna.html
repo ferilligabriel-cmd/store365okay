@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moda Donna – Store 365</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#f7f7f5;
+  --secondary:#e0f2f1;
+  --accent:#43a047;
+  --accent-light:#66bb6a;
+  --text-dark:#1a1a1a;
+  --glass-bg:rgba(255,255,255,0.1);
+  --glass-border:rgba(255,255,255,0.2);
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--secondary);
+  color:var(--text-dark);
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:9999;
+  padding:1rem 2rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(247,247,245,0.9);
+  backdrop-filter:blur(10px);
+}
+
+nav a{color:var(--text-dark);text-decoration:none;margin-right:1rem;font-weight:500;}
+
+/* HERO */
+.hero{
+  position:relative;
+  min-height:60vh;
+  margin-top:90px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:linear-gradient(-45deg,#e0f2f1,#f7f7f5,#c8e6c9,#e0f2f1);
+  background-size:400% 400%;
+  animation:gradientShift 15s ease infinite;
+  pointer-events:none;
+}
+
+.hero *{pointer-events:auto;}
+
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+.hero h1{font-size:2.5rem;font-family:'Playfair Display',serif;font-weight:700;margin-bottom:1rem;}
+.hero p{font-size:1.25rem;margin-bottom:2rem;}
+
+/* BUTTON */
+.btn-primary{
+  padding:1rem 2rem;
+  border-radius:9999px;
+  font-weight:600;
+  cursor:pointer;
+  text-decoration:none;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  color:#fff;
+  transition:0.3s;
+}
+
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(67,160,71,0.4);}
+
+/* PRODOTTI */
+.products-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  margin-top:2rem;
+}
+
+.product-card{
+  width:250px;
+  text-decoration:none;
+  color:inherit;
+  border-radius:15px;
+  overflow:hidden;
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  transition:0.3s;
+}
+
+.product-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.product-card:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 20px 40px rgba(67,160,71,0.3);
+}
+
+.product-card h3,
+.product-card p{text-align:center;}
+
+/* FILTRO */
+#toggleFilter{position:fixed;top:110px;left:20px;z-index:10000;}
+.filter-menu{
+  position:fixed;
+  top:160px;
+  left:-220px;
+  width:200px;
+  background:var(--primary);
+  padding:1rem;
+  border-radius:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  transition:0.4s;
+  z-index:10000;
+}
+
+.filter-menu.active{left:20px;}
+
+.filter-btn{
+  width:100%;
+  margin:0.3rem 0;
+  padding:0.5rem;
+  border-radius:10px;
+  border:1px solid var(--accent);
+  background:#fff;
+  color:var(--accent);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.filter-btn:hover{background:var(--accent);color:#fff;}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;margin-top:3rem;color:#555;}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="../index.html">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:40px;height:40px;background:var(--accent);border-radius:10px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;">S</div>
+      Store 365
+    </div>
+  </a>
+
+  <div style="display:flex;gap:1rem;">
+    <a href="../index.html#home">Home</a>
+    <a href="../index.html#about">Chi Siamo</a>
+    <a href="../index.html#collections">Collezioni</a>
+    <a href="../index.html#reviews">Recensioni</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../index.html#contact">Contatti</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1 data-aos="fade-up">Moda Donna</h1>
+    <p data-aos="fade-up" data-aos-delay="150">Scopri tutti i capi della collezione femminile</p>
+    <a href="#products" class="btn-primary" data-aos="fade-up" data-aos-delay="300">Vedi Prodotti</a>
+  </div>
+</section>
+
+<!-- FILTRO -->
+<button class="btn-primary" id="toggleFilter">Filtra Prodotti</button>
+
+<div class="filter-menu" id="filterMenu">
+  <button class="filter-btn" data-category="all">Tutti</button>
+  <button class="filter-btn" data-category="t-shirt">T-shirt</button>
+  <button class="filter-btn" data-category="camicie">Camicie</button>
+  <button class="filter-btn" data-category="pantaloni">Pantaloni</button>
+  <button class="filter-btn" data-category="borse">Borse</button>
+  <button class="filter-btn" data-category="scarpe">Scarpe</button>
+  <button class="filter-btn" data-category="trucco">Trucco</button>
+  <button class="filter-btn" data-category="accessori">Accessori</button>
+</div>
+
+<!-- PRODOTTI -->
+<section id="products">
+  <div class="products-grid" id="productGrid">
+    <div class="product-card" data-category="t-shirt">
+      <img src="../assets/img/portfolio/donna/tshirt1.jpg" alt="T-shirt Donna">
+      <h3>T-shirt Donna 1</h3>
+      <p>Comoda e trendy</p>
+    </div>
+    <div class="product-card" data-category="camicie">
+      <img src="../assets/img/portfolio/donna/camicia1.jpg" alt="Camicia Donna">
+      <h3>Camicia Donna 1</h3>
+      <p>Eleganza classica</p>
+    </div>
+    <div class="product-card" data-category="pantaloni">
+      <img src="../assets/img/portfolio/donna/pantaloni1.jpg" alt="Pantaloni Donna">
+      <h3>Pantaloni Donna 1</h3>
+      <p>Stile e comfort</p>
+    </div>
+    <div class="product-card" data-category="borse">
+      <img src="../assets/img/portfolio/donna/borse1.jpg" alt="Borsa Donna">
+      <h3>Borsa Donna 1</h3>
+      <p>Accessorio di tendenza</p>
+    </div>
+    <div class="product-card" data-category="scarpe">
+      <img src="../assets/img/portfolio/donna/scarpe1.jpg" alt="Scarpe Donna">
+      <h3>Scarpe Donna 1</h3>
+      <p>Eleganza e comodità</p>
+    </div>
+    <div class="product-card" data-category="trucco">
+      <img src="../assets/img/portfolio/donna/trucco1.jpg" alt="Trucco Donna">
+      <h3>Trucco Donna 1</h3>
+      <p>Look perfetto</p>
+    </div>
+    <div class="product-card" data-category="accessori">
+      <img src="../assets/img/portfolio/donna/accessorio1.jpg" alt="Accessorio Donna">
+      <h3>Accessorio Donna 1</h3>
+      <p>Dettaglio unico</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Store 365 – Tutti i diritti riservati
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({duration:800,once:true});
+
+// Toggle filter menu
+const toggleFilter = document.getElementById('toggleFilter');
+const filterMenu = document.getElementById('filterMenu');
+toggleFilter.onclick = () => filterMenu.classList.toggle('active');
+
+// Filtro prodotti
+const filterButtons = document.querySelectorAll('.filter-btn');
+const productGrid = document.getElementById('productGrid');
+const products = productGrid.querySelectorAll('.product-card');
+
+filterButtons.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const category = btn.dataset.category;
+    products.forEach(p=>{
+      if(category==='all' || p.dataset.category === category){
+        p.style.display = 'block';
+      } else {
+        p.style.display = 'none';
+      }
+    });
+    filterMenu.classList.remove('active');
+  });
+});
+</script>
+
+</body>
+</html>
